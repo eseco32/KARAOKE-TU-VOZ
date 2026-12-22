@@ -1,0 +1,91 @@
+KARAOKE TU VOZ PWA 1.0
+======================
+Evolución de Karaoke TU VOZ 1.5 y Karaoke Video Pro 1.1.
+Una aplicación web original, liviana y adaptable.
+
+PRUEBA EN WINDOWS (sin publicar)
+--------------------------------
+1. Extraer COMPLETO el ZIP en una carpeta nueva.
+2. Abrir INICIAR_PRUEBA.bat (requiere Python 3 instalado).
+3. Se abrirá http://127.0.0.1:8765/ en el navegador predeterminado.
+   Para instalar, se recomienda Chrome o Edge. Esperar el indicador
+   "Listo sin conexión" y utilizar Instalar app.
+4. Cerrar la ventana del servidor al terminar la prueba. No abrir index.html
+   directamente desde el Explorador: el modo PWA necesita localhost o HTTPS.
+
+PUBLICACIÓN (Windows, Android, iPhone, tablets)
+-----------------------------------------------
+Subir los archivos web de esta carpeta a la raíz de un repositorio con
+GitHub Pages activado. No se necesita compilación ni dependencias externas.
+Los archivos .bat y .txt no son necesarios para la publicación.
+Abrir la URL HTTPS de GitHub Pages en el navegador de cada dispositivo:
+- Chrome/Edge en Windows o Android: Instalar app, o usar el menú del navegador.
+- Safari en iPhone/iPad: Compartir > Agregar a pantalla de inicio.
+Esperar "Listo sin conexión" antes de probar sin Internet.
+La prueba en localhost sólo es accesible desde la PC donde se ejecuta.
+
+REPRODUCCIÓN
+-------------
+- + Archivos: seleccionar uno o varios MP3, FLAC, WAV, MP4, WebM y LRC.
+- + Carpeta: elegir la carpeta de canciones si el navegador lo permite.
+  Si no está disponible en el teléfono, usar + Archivos.
+- MP3 y LRC con el mismo nombre (incluyendo letras con acentos) se vinculan
+  automáticamente cuando ambos se cargan. En audio se muestra la letra.
+- MP4 u otro video compatible: se reproduce el video completo en el escenario.
+  No se superponen letras LRC ni subtítulos de texto adicionales a los videos.
+- Seleccionar un tema y Reproducir. Doble clic en escritorio inicia el tema.
+- Tono: -12 a +12 semitonos; tempo: 50 a 150%; sincronía LRC ±15 s.
+- Guardar tono y tempo conserva esos valores y la sincronía para cada tema.
+- Editar LRC: cambiar texto y marcas de tiempo, aplicar o descargar una copia.
+- Personalización: fuente, grosor, colores, tamaño, 9 FX, imagen y video de
+  fondo sin audio, modo bajo consumo.
+- Pantalla cantante: ventana independiente, arrastrar al segundo monitor
+  (Windows configurado en Extender). Usar Pantalla completa en esa ventana.
+  Mantener el controlador visible; el navegador puede limitar la imagen
+  cuando la aplicación se minimiza o el sistema suspende la pantalla.
+- Espacio: reproducción/pausa; Alt + flechas izquierda/derecha: anterior/siguiente.
+
+FUNCIONAMIENTO OFFLINE Y BIBLIOTECA
+----------------------------------
+La aplicación se guarda localmente con Service Worker. Tras una primera carga
+exitosa desde HTTPS/localhost, puede abrirse sin conexión. Los archivos de
+música siguen siendo locales; no se suben a ningún servidor.
+- Guardar lista JSON: nombres, orden, preferencias por tema y letras.
+- Guardar lista M3U8: rutas relativas, útiles al conservar la misma carpeta.
+- Abrir lista: importa JSON o M3U/M3U8 y reordena las canciones cargadas.
+  El navegador no tiene permiso de abrir rutas automáticamente; si faltan
+  archivos, seleccionar de nuevo los archivos/carpeta. JSON no incluye audio.
+- Guardar (Biblioteca en este dispositivo): copia los archivos seleccionados
+  y el fondo al almacenamiento de este navegador/dispositivo. Permite recuperar
+  la biblioteca al cerrar y reabrir. Puede usar mucho espacio con videos;
+  si no alcanza, abrir archivos locales cada sesión sin copiarlos.
+- El almacenamiento puede borrarse si se limpian datos del sitio/app o por
+  políticas de espacio del dispositivo. Conservar los archivos originales.
+- La biblioteca y los ajustes son independientes en cada dispositivo/navegador.
+
+COMPATIBILIDAD
+--------------
+Esta PWA no usa FFplay/MPV, sino reproducción multimedia del navegador.
+MP4 H.264/AAC, MP3, WAV y WebM son buenas opciones. FLAC y otros formatos
+dependen del navegador y del sistema; MKV, AVI, WMA o MOV pueden no abrir.
+El cambio de tono independiente emplea un procesador granular local mediante
+AudioWorklet; no requiere Internet. La calidad puede variar especialmente
+con ajustes extremos. Si AudioWorklet no está disponible se desactiva el tono
+y queda disponible el tempo nativo. En algunas circunstancias puede percibirse
+una leve latencia con el tono procesado. La sincronía LRC es ajustable.
+La doble pantalla depende de la compatibilidad con ventanas emergentes y
+canvas.captureStream. En móviles se recomienda la pantalla completa local.
+La instalación y permisos de archivos dependen del navegador.
+
+VALIDACIÓN
+----------
+Se verificó la sintaxis JavaScript, correspondencia de controles HTML,
+parseo de LRC, vinculación de archivos, orden, ajustes individuales,
+recursos del Service Worker/manifest y el DSP con señal de prueba:
++3 semitonos sobre 440 Hz: frecuencia dominante de aproximadamente 524 Hz.
+La prueba completa en Chromium no pudo ejecutarse porque el entorno no tenía
+el binario del navegador. Queda por comprobar en Windows/Android reales,
+en especial instalación, reproducción, guardado de multimedia y doble pantalla.
+
+No se modifican los archivos originales. No requiere cuenta, conexión a una
+API de terceros ni servicios de pago.

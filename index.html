@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172336"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Karaoke TU VOZ</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><img src="icon-192.png" alt=""><div><h1>Karaoke <strong>TU VOZ</strong></h1><p>Audio + LRC · Video karaoke <span class="version">PWA 1.0</span></p></div></div>
+ <div class="top-actions"><span id="offlineStatus" class="offline">Preparando modo offline…</span><button id="install" class="btn primary">↓ Instalar app</button><button id="help" class="btn subtle" title="Ayuda">?</button></div>
+</header>
+<main>
+<div class="workspace">
+ <section class="library panel">
+  <div class="section-heading"><h2>Lista de canciones</h2><span id="count">0 canciones</span></div>
+  <div class="toolbar"><button id="add" class="btn primary">＋ Archivos</button><button id="folder" class="btn">＋ Carpeta</button><button id="importList" class="btn" title="Abrir lista JSON, M3U o M3U8">Abrir lista</button><button id="exportList" class="btn" title="Exporta nombres, orden y ajustes">Guardar lista</button></div>
+  <div class="search-row"><input id="search" type="search" placeholder="Buscar canción…" aria-label="Buscar canción"><select id="filter" aria-label="Filtrar canciones"><option value="all">Todas</option><option value="audio">Audio</option><option value="video">Video</option><option value="fav">Favoritas</option></select></div>
+  <div class="list-head"><span>Canción</span><span>Tipo</span><span>★</span></div>
+  <div id="songs" class="songs" role="listbox" aria-label="Canciones" tabindex="0"><div class="empty">Agregá tus canciones o arrastrá archivos aquí.<small>MP3 · FLAC · WAV · MP4 · LRC</small></div></div>
+  <div class="list-tools"><button id="up" class="btn" aria-label="Subir canción">↑</button><button id="down" class="btn" aria-label="Bajar canción">↓</button><button id="sort" class="btn">A–Z</button><span class="spacer"></span><button id="remove" class="btn">Quitar</button><button id="clear" class="btn">Vaciar lista</button></div>
+  <div class="storage"><div><strong>Biblioteca en este dispositivo</strong><small id="storageInfo">Las canciones abiertas quedan en esta sesión.</small></div><button id="saveLibrary" class="btn" title="Guarda una copia local de los archivos y el orden">Guardar</button></div>
+ </section>
+ <section class="stage-panel panel">
+  <div class="section-heading"><h2>Escenario</h2><div class="inline"><button id="singer" class="btn" title="Abrir pantalla independiente para segundo monitor">Pantalla cantante</button><button id="fullscreen" class="btn">⛶ Pantalla completa</button></div></div>
+  <div class="stage" id="stage"><canvas id="screen" width="960" height="540" aria-label="Pantalla de karaoke"></canvas><button class="exit-full" id="exitFull" aria-label="Salir de pantalla completa">✕</button></div>
+  <div class="now-playing"><div><strong id="songTitle">Seleccioná una canción</strong><small id="songType">Audio + LRC / Video</small></div><span id="playState" class="state">Listo</span></div>
+  <div class="timeline"><output id="elapsed">00:00</output><input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Posición de reproducción"><output id="duration">00:00</output></div>
+  <div class="transport">
+   <div class="transport-buttons"><button id="previous" class="btn" title="Anterior" aria-label="Anterior">⏮</button><button id="play" class="btn play" title="Reproducir" aria-label="Reproducir">▶ <span>Reproducir</span></button><button id="pause" class="btn" title="Pausa" aria-label="Pausa">Ⅱ</button><button id="stop" class="btn" title="Detener" aria-label="Detener">■</button><button id="next" class="btn" title="Siguiente" aria-label="Siguiente">⏭</button></div>
+   <label class="volume">Volumen <input id="volume" type="range" min="0" max="100" value="85"><output id="volumeValue">85%</output></label>
+  </div>
+  <div class="stage-actions"><button id="attachLrc" class="btn">＋ LRC</button><button id="editLrc" class="btn">Editar LRC</button><button id="appearance" class="btn">🎨 Personalizar letras y FX</button><button id="smaller" class="btn">A−</button><button id="larger" class="btn">A+</button></div>
+ </section>
+</div>
+<section class="adjustments panel">
+ <div class="tuning"><div><h2>Tono / Pitch</h2><small>Semitonos</small></div><div class="stepper"><button class="btn" id="pitchDown">−</button><output id="pitchValue">0</output><button class="btn" id="pitchUp">+</button><button class="btn reset" id="pitchReset">0</button></div><input id="pitch" type="range" min="-12" max="12" step="1" value="0" aria-label="Tono"></div>
+ <div class="tuning"><div><h2>Tempo</h2><small>Velocidad de reproducción</small></div><div class="stepper"><button class="btn" id="tempoDown">−</button><output id="tempoValue">100%</output><button class="btn" id="tempoUp">+</button><button class="btn reset" id="tempoReset">100%</button></div><input id="tempo" type="range" min="50" max="150" step="1" value="100" aria-label="Tempo"></div>
+ <div class="tuning"><div><h2>Sincronía LRC</h2><small>Positivo: adelanta la letra</small></div><div class="stepper"><button class="btn" id="offsetDown">−</button><output id="offsetValue">0.0 s</output><button class="btn" id="offsetUp">+</button><button class="btn reset" id="offsetReset">0</button></div><input id="offset" type="range" min="-15" max="15" step=".1" value="0" aria-label="Sincronía LRC"></div>
+ <div class="settings"><button id="saveTuning" class="btn primary">Guardar tono y tempo</button><label><input id="autoplay" type="checkbox" checked> Continuar lista</label><label><input id="rememberTuning" type="checkbox" checked> Aplicar ajustes por canción</label><small id="tuningInfo">Ajustes de esta canción</small></div>
+</section>
+<footer><span id="status" role="status">Listo para comenzar.</span><span>Los archivos originales no se modifican.</span></footer>
+</main>
+<input hidden id="files" type="file" multiple accept="audio/*,video/*,.mp3,.flac,.wav,.m4a,.aac,.ogg,.wma,.mp4,.m4v,.webm,.mov,.mkv,.avi,.lrc">
+<input hidden id="folderFiles" type="file" multiple webkitdirectory>
+<input hidden id="lrcFile" type="file" accept=".lrc,.txt">
+<input hidden id="playlistFile" type="file" accept=".json,.m3u,.m3u8">
+<input hidden id="bgFile" type="file" accept="image/*,video/*">
+<video id="media" class="media-engine" playsinline preload="metadata"></video><video id="bgVideo" class="media-engine" muted playsinline loop></video>
+<dialog id="appearanceDialog">
+ <div class="dialog-heading"><h2>Personalización de letras y FX</h2><button class="btn" data-close="appearanceDialog">✕</button></div>
+ <div class="appearance-preview"><div class="preview-line">Así se verá tu karaoke</div><div class="preview-active">Cantemos juntos</div></div>
+ <div class="form-grid">
+  <label>Tipografía<select id="font"><option>Segoe UI</option><option>Arial</option><option>Verdana</option><option>Tahoma</option><option>Trebuchet MS</option><option>Georgia</option><option>Impact</option><option>sans-serif</option></select></label>
+  <label> Tamaño <input id="fontSize" type="range" min="24" max="72" step="2"><output id="fontSizeValue"></output></label>
+  <label>Color activo<input id="activeColor" type="color"></label>
+  <label>Color inactivo<input id="inactiveColor" type="color"></label>
+  <label>Color del borde<input id="borderColor" type="color"></label>
+  <label>Grosor del borde<input id="borderWidth" type="range" min="0" max="5" step="1"><output id="borderWidthValue"></output></label>
+  <label>Fondo<select id="bgMode"><option value="color">Color fijo</option><option value="fx">FX animado</option><option value="image">Imagen</option><option value="video">Video</option></select></label>
+  <label>Color de fondo<input id="bgColor" type="color"></label>
+  <label>FX<select id="fxName"><option>Partículas luminosas</option><option>Luces difusas</option><option>Lluvia dorada</option><option>Campo de estrellas</option><option>Ondas luminosas</option><option>Burbujas flotantes</option><option>Aurora boreal</option><option>Partículas de fuego</option><option>Degradado dinámico</option></select></label>
+  <label>Color FX<select id="fxColor"><option>Azul</option><option>Rojo</option><option>Verde</option><option>Violeta</option><option>Dorado</option><option>Multicolor</option></select></label>
+  <label>Velocidad FX<input id="fxSpeed" type="range" min="25" max="300" step="5"><output id="fxSpeedValue"></output></label>
+  <label>Densidad FX<input id="fxDensity" type="range" min="5" max="100"><output id="fxDensityValue"></output></label>
+  <label>Brillo FX<input id="fxBrightness" type="range" min="10" max="100"><output id="fxBrightnessValue"></output></label>
+  <label>Velocidad video<input id="videoSpeed" type="range" min=".5" max="3" step=".1"><output id="videoSpeedValue"></output></label>
+ </div><div class="dialog-actions"><button id="chooseBackground" class="btn">Elegir imagen o video…</button><label><input id="eco" type="checkbox"> Modo bajo consumo</label></div>
+ <small id="bgInfo">Los videos de fondo no reproducen audio.</small>
+ <div class="dialog-actions right"><button id="resetAppearance" class="btn">Restablecer</button><button class="btn primary" data-close="appearanceDialog">Listo</button></div>
+</dialog>
+<dialog id="lrcDialog"><div class="dialog-heading"><h2>Editor LRC</h2><button class="btn" data-close="lrcDialog">✕</button></div><p>Editá las marcas de tiempo y el texto. El archivo original no se modifica.</p><textarea id="lrcText" rows="12" placeholder="[00:12.00] Primera línea"></textarea><div class="dialog-actions"><button id="insertTime" class="btn">Insertar tiempo actual</button><button id="downloadLrc" class="btn">Descargar LRC</button><button id="applyLrc" class="btn primary">Aplicar</button></div></dialog>
+<dialog id="exportDialog"><div class="dialog-heading"><h2>Guardar lista</h2><button class="btn" data-close="exportDialog">✕</button></div><p>Guardá el orden de tus canciones. La lista no incluye los archivos de audio y video.</p><div class="dialog-actions"><button id="exportJson" class="btn primary">Lista TU VOZ (.json)</button><button id="exportM3u" class="btn">Lista M3U8</button></div><small>JSON incluye letras, favoritos y ajustes. M3U8 incluye las rutas relativas para otros reproductores.</small></dialog>
+<dialog id="helpDialog"><div class="dialog-heading"><h2>Cómo utilizar TU VOZ</h2><button class="btn" data-close="helpDialog">✕</button></div><div id="helpText"></div><button class="btn primary" data-close="helpDialog">Entendido</button></dialog>
+<dialog id="confirmDialog"><div class="dialog-heading"><h2 id="confirmTitle">Confirmar</h2></div><p id="confirmText"></p><div class="dialog-actions right"><button id="cancelConfirm" class="btn">Cancelar</button><button id="okConfirm" class="btn primary">Aceptar</button></div></dialog>
+</body></html>
