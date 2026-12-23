@@ -1,4 +1,4 @@
-KARAOKE TU VOZ PWA 1.0
+KARAOKE TU VOZ PWA 1.1
 ======================
 Evolución de Karaoke TU VOZ 1.5 y Karaoke Video Pro 1.1.
 Una aplicación web original, liviana y adaptable.
@@ -89,3 +89,15 @@ en especial instalación, reproducción, guardado de multimedia y doble pantalla
 
 No se modifican los archivos originales. No requiere cuenta, conexión a una
 API de terceros ni servicios de pago.
+
+
+NOVEDAD 1.1 — TIPOGRAFÍAS
+-------------------------
+En Personalizar letras y FX, pulsá Detectar fuentes del equipo y autorizá
+el acceso en Chrome/Edge de escritorio compatibles. Elegí la familia en
+el selector Tipografía. En otros navegadores, podés importar TTF, OTF,
+WOFF o WOFF2 (máximo 25 MB por archivo). Las fuentes importadas se guardan
+localmente en una base independiente; no se suben a Internet.
+El listado detectado y la fuente elegida se recuerdan. Las fuentes
+habituales usan la variante disponible en el dispositivo.
+Las canciones y los ajustes de la versión 1.0 permanecen en su base original.
